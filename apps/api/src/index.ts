@@ -268,16 +268,10 @@ app.get("/api/health", async (c) => {
     return authNotConfigured(c);
   }
 
-  if (!c.env.storage.resources) {
-    return c.json(
-      {
-        error: {
-          code: "object_storage_not_ready",
-          message: "Object storage is not configured. Bind RESOURCES and redeploy.",
-        },
-      },
-      503,
-    );
+  if (!c.env.storage.resources && (await getActiveObjectStorageProvider(c.env)) !== "s3") {
+    // S3-only deployments boot without an R2 binding so the admin can log in
+    // and configure external object storage in settings.
+    console.warn("object storage not configured yet: bind RESOURCES or configure S3 in settings");
   }
 
   const runtime = c.env.EDGE_EVER_RUNTIME ?? "cloudflare-workers";
