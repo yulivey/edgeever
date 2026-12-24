@@ -408,7 +408,7 @@ export const listMemos = async (
              )
              SELECT m.id, ${titleSelect} m.notebook_id, m.title, m.excerpt, m.tags_json, m.is_pinned,
                     m.is_archived, m.is_deleted, m.created_at, m.updated_at, m.deleted_at, mc.revision,
-                    mc.content_text, mc.content_markdown,
+                    substr(mc.content_text, 1, 512) AS content_text, mc.content_markdown,
                     CASE WHEN mc.shared_table_revision IS NOT NULL THEN (
                       SELECT row_count FROM ee_table_heads WHERE workspace_id = m.workspace_id AND table_id = m.id
                     ) END AS shared_table_count,
@@ -474,7 +474,7 @@ export const listMemos = async (
       database.prepare(
         `SELECT m.id, ${titleSelect} m.notebook_id, m.title, m.excerpt, m.tags_json, m.is_pinned,
                 m.is_archived, m.is_deleted, m.created_at, m.updated_at, m.deleted_at, mc.revision,
-                mc.content_text, mc.content_markdown,
+                substr(mc.content_text, 1, 512) AS content_text, mc.content_markdown,
                   CASE WHEN mc.shared_table_revision IS NOT NULL THEN (
                     SELECT row_count FROM ee_table_heads WHERE workspace_id = m.workspace_id AND table_id = m.id
                   ) END AS shared_table_count,
@@ -540,7 +540,7 @@ export const listMemos = async (
     database.prepare(
       `SELECT m.id, ${titleSelect} m.notebook_id, m.title, m.excerpt, m.tags_json, m.is_pinned,
               m.is_archived, m.is_deleted, m.created_at, m.updated_at, m.deleted_at, mc.revision,
-              mc.content_text, mc.content_markdown,
+              substr(mc.content_text, 1, 512) AS content_text, mc.content_markdown,
                   CASE WHEN mc.shared_table_revision IS NOT NULL THEN (
                     SELECT row_count FROM ee_table_heads WHERE workspace_id = m.workspace_id AND table_id = m.id
                   ) END AS shared_table_count,
