@@ -453,7 +453,7 @@ export const registerResourceRoutes = (
     if (!object) return notFound(context, "Resource object not found");
 
     return createResourceBlobResponse(resource, object, byteRange, {
-      defaultCacheControl: "private, max-age=3600",
+      defaultCacheControl: "private, max-age=31536000, immutable",
     });
   });
 
