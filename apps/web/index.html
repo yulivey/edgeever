@@ -20,7 +20,18 @@
     <title>EdgeEver</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <style>
+        .ee-skeleton{font-family:system-ui,sans-serif;color:#6b7280;padding:48px 24px;text-align:center}
+        .ee-skeleton .bar{height:14px;border-radius:7px;background:linear-gradient(90deg,#e5e7eb,#f3f4f6,#e5e7eb);background-size:200% 100%;animation:ee-shimmer 1.2s infinite;margin:14px auto;max-width:520px}
+        @keyframes ee-shimmer{to{background-position:-200% 0}}
+        @media(prefers-color-scheme:dark){.ee-skeleton{color:#9ca3af}.ee-skeleton .bar{background:linear-gradient(90deg,#1f2937,#111827,#1f2937);background-size:200% 100%}}
+      </style>
+      <div class="ee-skeleton" aria-hidden="true">
+        <div style="font-size:20px;font-weight:600;margin-bottom:24px">EdgeEver</div>
+        <div class="bar"></div><div class="bar" style="max-width:420px"></div><div class="bar" style="max-width:460px"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
